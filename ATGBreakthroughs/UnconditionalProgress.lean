@@ -15,6 +15,7 @@ import ATGBreakthroughs.Path7_FactorialCollisions
 import ATGBreakthroughs.Path10_UnconditionalATG
 import ATGBreakthroughs.Path11_Erdos677ATG
 import ATGBreakthroughs.Path12_Erdos677Deep
+import ATGBreakthroughs.Path13_ATGDeepTransferErdos677
 
 /-!
 # All Unconditional Progress — Unified Zero-Hypothesis Hub & New Unconditional ATG Breakthroughs
@@ -72,10 +73,13 @@ zero `sorry`s, zero custom axioms** (`#print axioms` strictly within
       `v = m² + 5m + 5`, `4u + 5 = (2n + 5)²`, `4v + 5 = (2m + 5)²`, and **`11 ≤ n, 15 ≤ m`**
       for disjoint blocks.
 
-- **PART IV (Unified Re-Export Registry of ALL 120 Existing 100%-Unconditional Theorems across
-  Paths 1–12):** Re-exports every standalone unconditional theorem from Paths 1–7, all 21 theorems
-  from Path 10, all 29 unconditional theorems from Path 11, and all 22 unconditional theorems from
-  Path 12 — **134 unconditional theorems unified in a single namespace `ATGBreakthroughs.Unconditional`**!
+- **PART IV (Unified Re-Export Registry of ALL 143 Existing 100%-Unconditional Theorems across
+  Paths 1–13):** Re-exports every standalone unconditional theorem from Paths 1–7 (48), all 21
+  theorems from Path 10, all 29 unconditional theorems from Path 11, all 22 unconditional theorems
+  from Path 12, AND all **23** new pure-Mathlib unconditional Core ATG & Erdős #677 theorems from
+  Path 13 (Parts I & II; Part III's Family 385/384 transfers stay strictly separated outside this
+  namespace) — **157 unconditional theorems unified in a single namespace
+  `ATGBreakthroughs.Unconditional`**!
 -/
 
 namespace ATGBreakthroughs.Unconditional
@@ -1226,8 +1230,8 @@ theorem erdos677_k4_exact_pell_conic_reduction {n m : ℕ} (hnm : n < m)
 end NewUnconditionalErdos677
 
 /-! ============================================================================
-    PART IV: UNIFIED RE-EXPORT REGISTRY OF ALL 120 EXISTING 100%-UNCONDITIONAL
-    THEOREMS ACROSS PATHS 1–12 (ZERO ATG HYPOTHESES ANYWHERE!)
+    PART IV: UNIFIED RE-EXPORT REGISTRY OF ALL 143 EXISTING 100%-UNCONDITIONAL
+    THEOREMS ACROSS PATHS 1–13 (ZERO ATG HYPOTHESES ANYWHERE!)
 ============================================================================ -/
 
 /-! ### IV.A — All 21 Unconditional ATG Geometry & Polynomial ATG Theorems (`Path10`) -/
@@ -1381,6 +1385,33 @@ export ATGBreakthroughs.Path6 (
 
 export ATGBreakthroughs.Path7 (
   hurwitz_41_42_gap
+)
+
+/-! ### IV.D — All 23 Unconditional Core ATG Engine & Deep Erdős #677 Theorems (`Path13` Parts I–II) -/
+export ATGBreakthroughs.Path13 (
+  hadamard_det_frobenius_bound
+  atg_two_error_minor_divisibility
+  atg_two_error_minor_rank_bound
+  atg_robust_cut_rank_exact
+  atg_simultaneous_matrix_adelic_comparison
+  atg_matrix_adelic_comparison_frobenius
+  atg_local_loss_monotone_and_concave
+  erh_vandermonde_prime_pow_dvd
+  erh_vandermonde_all_primes_log_bound
+  spectralTwoLayerGain_properties
+  erdos677_blockDefect_factorization_exact
+  erdos677_blockDefect_exact_sandwich_and_periodicity
+  erdos677_master_quotient_divisibility
+  erdos677_k6_four_curves_classification
+  erdos677_difference_block_divisibility
+  erdos677_uniform_gap_lower_bound
+  erdos677_no_prime_power_gt_upper
+  erdos677_bertrand_length_bound
+  erdos677_k3_weierstrass_embedding
+  erdos677_k4_three_elliptic_quotients
+  poly_critical_value_obstruction
+  poly_erdos677_no_nonconstant
+  poly_erdos677_cross_length_4_2_family
 )
 
 end ATGBreakthroughs.Unconditional

@@ -1,15 +1,16 @@
 ================================================================
 ATG BREAKTHROUGHS — FULL LEAN 4 VERIFICATION & KERNEL AXIOM AUDIT
-Date: 2026-12-20 14:46:05 UTC
+Date: 2026-12-20 15:46:17 UTC
 Toolchain: leanprover/lean4:v4.34.1
 ================================================================
 
 === 1. LINE COUNTS ===
-     21 ATGBreakthroughs.lean
+22 ATGBreakthroughs.lean
     332 ATGBreakthroughs/ATGInputs.lean
    2102 ATGBreakthroughs/Path10_UnconditionalATG.lean
    3979 ATGBreakthroughs/Path11_Erdos677ATG.lean
    5342 ATGBreakthroughs/Path12_Erdos677Deep.lean
+   2568 ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean
     646 ATGBreakthroughs/Path1_EulerProduct.lean
     632 ATGBreakthroughs/Path1_GeneralRange3.lean
     812 ATGBreakthroughs/Path1_LocalRoots.lean
@@ -26,19 +27,21 @@ Toolchain: leanprover/lean4:v4.34.1
     960 ATGBreakthroughs/Path7_FactorialCollisions.lean
     500 ATGBreakthroughs/Path8_EffectiveLinnikERH.lean
     961 ATGBreakthroughs/Path9_SUnitHallThueMahler.lean
-   1386 ATGBreakthroughs/UnconditionalProgress.lean
-  26484 total
+   1417 ATGBreakthroughs/UnconditionalProgress.lean
+  29084 total
 
 === 2. SAFETY SCAN (sorry / axiom / admit / native_decide / unsafe / implemented_by) ===
 ATGBreakthroughs/ATGInputs.lean:12:structures and introduce zero custom axioms and zero `sorry`s.
-ATGBreakthroughs/UnconditionalProgress.lean:24:zero `sorry`s, zero custom axioms** (`#print axioms` strictly within
+ATGBreakthroughs/UnconditionalProgress.lean:25:zero `sorry`s, zero custom axioms** (`#print axioms` strictly within
 
-=== 3. UNCONDITIONAL PURITY AUDIT (ATGBreakthroughs.Unconditional — 134 THEOREMS) ===
+=== 3. UNCONDITIONAL PURITY AUDIT (ATGBreakthroughs.Unconditional — 157 THEOREMS) ===
 Unified file: ATGBreakthroughs/UnconditionalProgress.lean
-Total unified 100%-unconditional theorems kernel-checked: 134/134
-  - 14 brand-new unconditional ATG & Erdős #677 theorems
+Total unified 100%-unconditional theorems kernel-checked: 157/157
+  - 14 direct unconditional ATG & Erdős #677 theorems in UnconditionalProgress.lean
   - 120 re-exported standalone unconditional theorems (Paths 1–12)
-ATG / Baker conjecture hypotheses appearing in ANY of the 134 theorem types: 0 (CONTAMINATED=0)
+  - 23 re-exported pure-Mathlib unconditional Core ATG & Erdős #677 theorems (Path 13 Parts I–II)
+ATG / Baker / OpenAI-Family hypotheses appearing in ANY of the 157 theorem types: 0 (CONTAMINATED=0)
+Non-standard axioms across ALL 203 headline + 157 unconditional theorems: 0 (BAD_AXIOMS=0)
 
 === 4. FULL THEOREM & STRUCTURE INDEX ===
 ATGBreakthroughs/ATGInputs.lean:244:structure ATGTheoremA : Type where
@@ -129,6 +132,33 @@ ATGBreakthroughs/Path12_Erdos677Deep.lean:730:theorem erdos677_upper_block_prime
 ATGBreakthroughs/Path12_Erdos677Deep.lean:787:theorem erdos677_erh_uniform_lower_bound (hERH : ATGERH_Dirichlet)
 ATGBreakthroughs/Path12_Erdos677Deep.lean:849:theorem erdos677_erh_uniform_n_lower_bound (hERH : ATGERH_Dirichlet)
 ATGBreakthroughs/Path12_Erdos677Deep.lean:921:theorem risingBlockPoly_critical_values_strict_unimodal {k : ℕ} (hk : 3 ≤ k) :
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1060:theorem spectralTwoLayerGain_properties :
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:114:theorem hadamard_det_frobenius_bound {s : ℕ} (hs : 1 ≤ s) (M : Matrix (Fin s) (Fin s) ℝ) :
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1236:theorem erdos677_blockDefect_factorization_exact (n : ℕ) {k p : ℕ} (hk : 1 ≤ k) (hp : p.Prime) :
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1346:theorem erdos677_blockDefect_exact_sandwich_and_periodicity (n : ℕ) {k : ℕ} (hk : 1 ≤ k) :
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1452:theorem erdos677_master_quotient_divisibility {n m k : ℕ} (hk : 1 ≤ k) (hnm : n < m)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1562:theorem erdos677_k6_four_curves_classification {n m : ℕ} (hnm : n < m)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1590:theorem erdos677_difference_block_divisibility {n m k l : ℕ} (hk : 1 ≤ k) (hl : 1 ≤ l)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1624:theorem erdos677_uniform_gap_lower_bound {n m k : ℕ} (hk : 1 ≤ k) (hdisj : n + k ≤ m)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1657:theorem erdos677_no_prime_power_gt_upper {n m k l p a : ℕ} (hk : 1 ≤ k) (hp : p.Prime)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1676:theorem erdos677_bertrand_length_bound {n m k : ℕ} (hk : 1 ≤ k) (hdisj : n + k ≤ m)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1694:theorem erdos677_k3_weierstrass_embedding {n m : ℕ} (hnm : n < m)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1745:theorem erdos677_k4_three_elliptic_quotients {n m : ℕ} (hnm : n < m)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:1887:theorem poly_critical_value_obstruction {f g A B : Polynomial ℂ}
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:2003:theorem poly_erdos677_no_nonconstant {k : ℕ} (hk : 2 ≤ k) {lam : ℂ}
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:2133:theorem poly_erdos677_cross_length_4_2_family (A : Polynomial ℂ) :
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:2299:theorem erdos677_family385_rough_simple_core_bound
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:2458:theorem erdos677_family385_no_powerful_rough_block
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:2518:theorem erdos677_family385_difference_block_simple_core
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:2549:theorem erdos677_family384_erh_sqrt_length_barrier {C : ℝ}
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:281:theorem atg_two_error_minor_divisibility {s b q R : ℕ} (hRs : R ≤ s)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:360:theorem atg_two_error_minor_rank_bound {s b q R : ℕ} (hs : 1 ≤ s) (hq : 1 ≤ q)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:422:theorem atg_robust_cut_rank_exact {s r b q R : ℕ} {ε : ℝ}
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:543:theorem atg_simultaneous_matrix_adelic_comparison {q : ℕ} (hq : 1 ≤ q)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:602:theorem atg_matrix_adelic_comparison_frobenius {q : ℕ} (hq : 1 ≤ q)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:642:theorem atg_local_loss_monotone_and_concave {q : ℕ} (hq : 1 ≤ q) (d : Fin q → ℕ)
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:810:theorem erh_vandermonde_prime_pow_dvd (M : ℕ) (y : Fin (M + 1) → ℤ) {p : ℕ} (hp : p.Prime) :
+ATGBreakthroughs/Path13_ATGDeepTransferErdos677.lean:928:theorem erh_vandermonde_all_primes_log_bound (M H : ℕ) (_hH : 1 ≤ H)
 ATGBreakthroughs/Path1_EulerProduct.lean:170:theorem sqfreeEulerPartial_approx_sqfreeDensity {f : Polynomial ℤ}
 ATGBreakthroughs/Path1_EulerProduct.lean:444:theorem sqfreeDensity_pos_of_no_fixed_sq_divisor {f : Polynomial ℤ}
 ATGBreakthroughs/Path1_EulerProduct.lean:552:theorem sqfree_values_positive_density_and_infinite (hB : ATGTheoremB_Affine)
@@ -239,22 +269,22 @@ ATGBreakthroughs/Path9_SUnitHallThueMahler.lean:709:theorem thue_mahler_finite (
 ATGBreakthroughs/Path9_SUnitHallThueMahler.lean:761:theorem thue_equation_finite (hB : ATGTheoremB_Proj)
 ATGBreakthroughs/Path9_SUnitHallThueMahler.lean:85:theorem sUnit_nat_effective_bound (hA : ATGTheoremA) (S : Finset ℕ)
 ATGBreakthroughs/Path9_SUnitHallThueMahler.lean:882:theorem fermat_effective_no_solutions_above (hA : ATGTheoremA) :
-ATGBreakthroughs/UnconditionalProgress.lean:1025:theorem erdos677_cross_length_binomial_cofactor_identity {n m k l : ℕ} (hk : 1 ≤ k) (hl : 1 ≤ l)
-ATGBreakthroughs/UnconditionalProgress.lean:1047:theorem erdos677_k3_exact_elliptic_reduction {n m : ℕ} (hnm : n < m)
-ATGBreakthroughs/UnconditionalProgress.lean:1164:theorem erdos677_k4_exact_pell_conic_reduction {n m : ℕ} (hnm : n < m)
-ATGBreakthroughs/UnconditionalProgress.lean:213:theorem meanWidth_quad_eq_half_perimeter (A B C D : ℝ × ℝ) {t s : ℝ}
-ATGBreakthroughs/UnconditionalProgress.lean:275:theorem meanWidth_rectangle_eq_sum {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-ATGBreakthroughs/UnconditionalProgress.lean:297:theorem four_site_diamond_placed_tensor_bounds {a b c d : ℝ}
-ATGBreakthroughs/UnconditionalProgress.lean:357:theorem log_radical_mul_coprime {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (hcop : Nat.Coprime m n) :
-ATGBreakthroughs/UnconditionalProgress.lean:371:theorem ramificationDefect_mul_coprime {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (hcop : Nat.Coprime m n) :
-ATGBreakthroughs/UnconditionalProgress.lean:518:theorem poly_dynamical_zsigmondy_unconditional {f : Polynomial ℤ} (hd : 2 ≤ f.natDegree)
-ATGBreakthroughs/UnconditionalProgress.lean:758:theorem polynomial_thue_effective_bound {K : Type*} [Field K] [DecidableEq K] [CharZero K]
-ATGBreakthroughs/UnconditionalProgress.lean:790:theorem polynomial_thue_constant_no_nonconstant {K : Type*} [Field K] [DecidableEq K] [CharZero K]
-ATGBreakthroughs/UnconditionalProgress.lean:857:theorem polynomial_sUnit_effective_bound {K : Type*} [Field K] [DecidableEq K] [CharZero K]
-ATGBreakthroughs/UnconditionalProgress.lean:896:theorem polynomial_pow_sub_one_radical_lower_bound {K : Type*} [Field K] [DecidableEq K] [CharZero K]
-ATGBreakthroughs/UnconditionalProgress.lean:938:theorem polynomial_erdos_selfridge_no_nonconstant {K : Type*} [Field K] [DecidableEq K] [CharZero K]
+ATGBreakthroughs/UnconditionalProgress.lean:1029:theorem erdos677_cross_length_binomial_cofactor_identity {n m k l : ℕ} (hk : 1 ≤ k) (hl : 1 ≤ l)
+ATGBreakthroughs/UnconditionalProgress.lean:1051:theorem erdos677_k3_exact_elliptic_reduction {n m : ℕ} (hnm : n < m)
+ATGBreakthroughs/UnconditionalProgress.lean:1168:theorem erdos677_k4_exact_pell_conic_reduction {n m : ℕ} (hnm : n < m)
+ATGBreakthroughs/UnconditionalProgress.lean:217:theorem meanWidth_quad_eq_half_perimeter (A B C D : ℝ × ℝ) {t s : ℝ}
+ATGBreakthroughs/UnconditionalProgress.lean:279:theorem meanWidth_rectangle_eq_sum {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+ATGBreakthroughs/UnconditionalProgress.lean:301:theorem four_site_diamond_placed_tensor_bounds {a b c d : ℝ}
+ATGBreakthroughs/UnconditionalProgress.lean:361:theorem log_radical_mul_coprime {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (hcop : Nat.Coprime m n) :
+ATGBreakthroughs/UnconditionalProgress.lean:375:theorem ramificationDefect_mul_coprime {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (hcop : Nat.Coprime m n) :
+ATGBreakthroughs/UnconditionalProgress.lean:522:theorem poly_dynamical_zsigmondy_unconditional {f : Polynomial ℤ} (hd : 2 ≤ f.natDegree)
+ATGBreakthroughs/UnconditionalProgress.lean:762:theorem polynomial_thue_effective_bound {K : Type*} [Field K] [DecidableEq K] [CharZero K]
+ATGBreakthroughs/UnconditionalProgress.lean:794:theorem polynomial_thue_constant_no_nonconstant {K : Type*} [Field K] [DecidableEq K] [CharZero K]
+ATGBreakthroughs/UnconditionalProgress.lean:861:theorem polynomial_sUnit_effective_bound {K : Type*} [Field K] [DecidableEq K] [CharZero K]
+ATGBreakthroughs/UnconditionalProgress.lean:900:theorem polynomial_pow_sub_one_radical_lower_bound {K : Type*} [Field K] [DecidableEq K] [CharZero K]
+ATGBreakthroughs/UnconditionalProgress.lean:942:theorem polynomial_erdos_selfridge_no_nonconstant {K : Type*} [Field K] [DecidableEq K] [CharZero K]
 
-=== 5. KERNEL #print axioms AUDIT (ALL 176 HEADLINE THEOREMS ACROSS PATHS 1-12 + UNCONDITIONAL) ===
+=== 5. KERNEL #print axioms AUDIT (ALL 203 HEADLINE THEOREMS ACROSS PATHS 1-13 + UNCONDITIONAL) ===
 'ATGBreakthroughs.Path1.largeSqDivSet_power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ATGBreakthroughs.Path1.largeSqDivSetNonzero_power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ATGBreakthroughs.Path1.exists_bezout_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -533,125 +563,284 @@ ATGBreakthroughs/UnconditionalProgress.lean:938:theorem polynomial_erdos_selfrid
 'ATGBreakthroughs.Unconditional.erdos677_k4_exact_pell_conic_reduction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'ATGBreakthroughs.Path13.hadamard_det_frobenius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.atg_two_error_minor_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.atg_two_error_minor_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.atg_robust_cut_rank_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.atg_simultaneous_matrix_adelic_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.atg_matrix_adelic_comparison_frobenius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.atg_local_loss_monotone_and_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.erh_vandermonde_prime_pow_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.erh_vandermonde_all_primes_log_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.spectralTwoLayerGain_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_blockDefect_factorization_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_blockDefect_exact_sandwich_and_periodicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_master_quotient_divisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_k6_four_curves_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_difference_block_divisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_uniform_gap_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_no_prime_power_gt_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_bertrand_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_k3_weierstrass_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.erdos677_k4_three_elliptic_quotients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.poly_critical_value_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.poly_erdos677_no_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGBreakthroughs.Path13.poly_erdos677_cross_length_4_2_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.OpenAIATGTransfers.erdos677_family385_rough_simple_core_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.OpenAIATGTransfers.erdos677_family385_no_powerful_rough_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.OpenAIATGTransfers.erdos677_family385_difference_block_simple_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ATGBreakthroughs.Path13.OpenAIATGTransfers.erdos677_family384_erh_sqrt_length_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 
-=== 6. NEW UNCONDITIONAL ATG & ERDŐS #677 KERNEL #check SIGNATURES (14 THEOREMS) ===
-ATGBreakthroughs.Unconditional.meanWidth_quad_eq_half_perimeter : ∀ (A B C D : ℝ × ℝ) {t s : ℝ},
-  0 ≤ t →
-    t ≤ 1 →
-      0 ≤ s →
-        s ≤ 1 →
-          t • A + (1 - t) • C = s • B + (1 - s) • D →
-            ATGBreakthroughs.Path10.meanWidth {A, B, C, D} ⋯ =
-              1 / 2 *
-                (ATGBreakthroughs.Path10.ptNorm (A - B) + ATGBreakthroughs.Path10.ptNorm (B - C) +
-                    ATGBreakthroughs.Path10.ptNorm (C - D) +
-                  ATGBreakthroughs.Path10.ptNorm (D - A))
-@ATGBreakthroughs.Unconditional.meanWidth_rectangle_eq_sum : ∀ {a b : ℝ},
-  0 ≤ a → 0 ≤ b → ATGBreakthroughs.Path10.meanWidth {(0, 0), (a, 0), (a, b), (0, b)} ⋯ = a + b
-@ATGBreakthroughs.Unconditional.four_site_diamond_placed_tensor_bounds : ∀ {a b c d : ℝ},
-  0 < a →
-    0 < b →
-      0 < c →
-        0 < d →
-          ATGBreakthroughs.Path10.meanWidth {(-a, 0), (0, b), (c, 0), (0, -d)} ⋯ =
-              1 / 2 * (√(a ^ 2 + b ^ 2) + √(b ^ 2 + c ^ 2) + √(c ^ 2 + d ^ 2) + √(d ^ 2 + a ^ 2)) ∧
-            √2 / 2 * (a + b + c + d) ≤ ATGBreakthroughs.Path10.meanWidth {(-a, 0), (0, b), (c, 0), (0, -d)} ⋯ ∧
-              ATGBreakthroughs.Path10.meanWidth {(-a, 0), (0, b), (c, 0), (0, -d)} ⋯ ≤ a + b + c + d
-@ATGBreakthroughs.Unconditional.log_radical_mul_coprime : ∀ {m n : ℕ},
-  0 < m →
-    0 < n →
-      m.Coprime n →
-        Real.log ↑(ATGBreakthroughs.radical (m * n)) =
-          Real.log ↑(ATGBreakthroughs.radical m) + Real.log ↑(ATGBreakthroughs.radical n)
-@ATGBreakthroughs.Unconditional.ramificationDefect_mul_coprime : ∀ {m n : ℕ},
-  0 < m →
-    0 < n →
-      m.Coprime n →
-        ∑ p ∈ (m * n).primeFactors, ↑((m * n).factorization p - 1) * Real.log ↑p =
-          ∑ p ∈ m.primeFactors, ↑(m.factorization p - 1) * Real.log ↑p +
-            ∑ p ∈ n.primeFactors, ↑(n.factorization p - 1) * Real.log ↑p
-@ATGBreakthroughs.Unconditional.poly_dynamical_zsigmondy_unconditional : ∀ {f : Polynomial ℤ},
-  2 ≤ f.natDegree →
-    Polynomial.eval 0 f ≠ 0 →
-      Polynomial.eval 0 (f.comp f) ≠ 0 →
-        Polynomial.eval 0 (f.comp (f.comp f)) ≠ 0 →
-          ∀ {P : Polynomial ℚ},
-            1 ≤ P.natDegree →
-              ∀ {n : ℕ},
-                1 ≤ n →
-                  have a := fun j => (Polynomial.map (Int.castRingHom ℚ) (ATGBreakthroughs.Path4.iterPoly f j)).comp P;
-                  ∃ q, Irreducible q ∧ q ∣ a n ∧ ∀ j < n, ¬q ∣ a j
-@ATGBreakthroughs.Unconditional.polynomial_thue_effective_bound : ∀ {K : Type u_1} [inst : Field K]
-  [inst_1 : DecidableEq K] [CharZero K] {d : ℕ},
-  3 ≤ d →
-    ∀ (α : Fin d → K),
-      Function.Injective α →
-        ∀ {A B M : Polynomial K},
-          A ≠ 0 →
-            B ≠ 0 →
-              M ≠ 0 →
-                IsCoprime A B →
-                  1 ≤ max A.natDegree B.natDegree →
-                    ∏ i, (A - Polynomial.C (α i) * B) = M →
-                      (d - 2) * max A.natDegree B.natDegree + 1 ≤ ATGBreakthroughs.Path10.polyRadDeg M ∧
-                        (d - 2) * max A.natDegree B.natDegree + 1 ≤ M.natDegree
-@ATGBreakthroughs.Unconditional.polynomial_thue_constant_no_nonconstant : ∀ {K : Type u_1} [inst : Field K]
-  [DecidableEq K] [CharZero K] {d : ℕ},
-  3 ≤ d →
-    ∀ (α : Fin d → K),
-      Function.Injective α →
-        ∀ {c : K},
-          c ≠ 0 →
-            ∀ {A B : Polynomial K},
-              ∏ i, (A - Polynomial.C (α i) * B) = Polynomial.C c → A.natDegree = 0 ∧ B.natDegree = 0
-@ATGBreakthroughs.Unconditional.polynomial_sUnit_effective_bound : ∀ {K : Type u_1} [inst : Field K]
-  [inst_1 : DecidableEq K] [CharZero K] {A B C S : Polynomial K},
-  A ≠ 0 →
-    B ≠ 0 →
-      C ≠ 0 →
-        S ≠ 0 →
-          A + B = C →
-            IsCoprime A B →
-              1 ≤ max (max A.natDegree B.natDegree) C.natDegree →
-                ATGBreakthroughs.Path10.radPoly (A * B * C) ∣ S →
-                  max (max A.natDegree B.natDegree) C.natDegree + 1 ≤ ATGBreakthroughs.Path10.polyRadDeg S ∧
-                    max (max A.natDegree B.natDegree) C.natDegree + 1 ≤ S.natDegree
-@ATGBreakthroughs.Unconditional.polynomial_pow_sub_one_radical_lower_bound : ∀ {K : Type u_1} [inst : Field K]
-  [inst_1 : DecidableEq K] [CharZero K] {A : Polynomial K},
-  1 ≤ A.natDegree →
-    ∀ {n : ℕ},
-      2 ≤ n →
-        (n - 1) * A.natDegree + 1 ≤ ATGBreakthroughs.Path10.polyRadDeg (A ^ n - 1) ∧
-          (A ^ n - 1).natDegree < 2 * ATGBreakthroughs.Path10.polyRadDeg (A ^ n - 1)
-@ATGBreakthroughs.Unconditional.polynomial_erdos_selfridge_no_nonconstant : ∀ {K : Type u_1} [inst : Field K]
-  [DecidableEq K] [CharZero K] {k m : ℕ},
-  2 ≤ k →
-    2 ≤ m →
-      k ≠ 2 ∨ m ≠ 2 →
-        ∀ {P Q : Polynomial K}, Q ^ m = ∏ i ∈ Finset.range k, (P + Polynomial.C ↑i) → P.natDegree = 0 ∧ Q.natDegree = 0
-@ATGBreakthroughs.Unconditional.erdos677_cross_length_binomial_cofactor_identity : ∀ {n m k l : ℕ},
+=== 6. PATH 13 KERNEL #check SIGNATURES (23 UNCONDITIONAL + 4 FAMILY 385/384 TRANSFERS) ===
+@ATGBreakthroughs.Path13.hadamard_det_frobenius_bound : ∀ {s : ℕ},
+  1 ≤ s → ∀ (M : Matrix (Fin s) (Fin s) ℝ), |M.det| ≤ (ATGBreakthroughs.Path13.frobeniusNorm M / √↑s) ^ s
+@ATGBreakthroughs.Path13.atg_two_error_minor_divisibility : ∀ {s b q R : ℕ},
+  R ≤ s →
+    ∀ (Z G : Matrix (Fin s) (Fin s) ℝ) (Zint Gint : Matrix (Fin s) (Fin s) ℤ),
+      (∀ (i j : Fin s), Z i j = 2 ^ (-↑b) * ↑(Zint i j)) →
+        (∀ (i j : Fin s), G i j = 2 ^ ↑q * ↑(Gint i j)) →
+          Module.finrank ℝ ↥(Submodule.span ℝ (Set.range Z)) ≤ R →
+            (Z + G).det ≠ 0 → 2 ^ (↑q * ↑(s - R) - ↑b * ↑R) ≤ |(Z + G).det|
+@ATGBreakthroughs.Path13.atg_two_error_minor_rank_bound : ∀ {s b q R : ℕ},
+  1 ≤ s →
+    1 ≤ q →
+      ∀ (Z G : Matrix (Fin s) (Fin s) ℝ) (Zint Gint : Matrix (Fin s) (Fin s) ℤ),
+        (∀ (i j : Fin s), Z i j = 2 ^ (-↑b) * ↑(Zint i j)) →
+          (∀ (i j : Fin s), G i j = 2 ^ ↑q * ↑(Gint i j)) →
+            Module.finrank ℝ ↥(Submodule.span ℝ (Set.range Z)) ≤ R →
+              (Z + G).det ≠ 0 →
+                ↑s * (↑q - Real.logb 2 (ATGBreakthroughs.Path13.frobeniusNorm (Z + G) / √↑s)) / (↑q + ↑b) ≤ ↑R
+@ATGBreakthroughs.Path13.atg_robust_cut_rank_exact : ∀ {s r b q R : ℕ} {ε : ℝ},
+  1 ≤ s →
+    1 ≤ r →
+      1 ≤ q →
+        0 ≤ ε →
+          ε < 1 →
+            (1 - ε ^ 2) * ↑r ≤ ↑s →
+              ∀ (Z G : Matrix (Fin s) (Fin s) ℝ) (Zint Gint : Matrix (Fin s) (Fin s) ℤ),
+                (∀ (i j : Fin s), Z i j = 2 ^ (-↑b) * ↑(Zint i j)) →
+                  (∀ (i j : Fin s), G i j = 2 ^ ↑q * ↑(Gint i j)) →
+                    Module.finrank ℝ ↥(Submodule.span ℝ (Set.range Z)) ≤ R →
+                      (Z + G).det ≠ 0 →
+                        ATGBreakthroughs.Path13.frobeniusNorm (Z + G) / √↑s ≤ 1 + ε * √(↑r / ↑s) →
+                          (1 - ε ^ 2) * ↑r * (↑q - Real.logb 2 (1 + ε / √(1 - ε ^ 2))) / (↑q + ↑b) ≤ ↑R
+@ATGBreakthroughs.Path13.atg_simultaneous_matrix_adelic_comparison : ∀ {q : ℕ},
+  1 ≤ q →
+    ∀ (d : Fin q → ℕ),
+      (∀ (j : Fin q), 0 < d j) →
+        ∀ (S : Finset ℕ),
+          (∀ p ∈ S, Nat.Prime p) →
+            ∀ {lam : ℝ},
+              0 < lam → ∑ p ∈ S, ATGBreakthroughs.Path13.matrixLocalLoss d p lam ≤ lam / ↑q * Real.log ↑(∏ j, d j)
+@ATGBreakthroughs.Path13.atg_matrix_adelic_comparison_frobenius : ∀ {q : ℕ},
+  1 ≤ q →
+    ∀ (d : Fin q → ℕ),
+      (∀ (j : Fin q), 0 < d j) →
+        ∀ (M : Matrix (Fin q) (Fin q) ℝ),
+          ↑(∏ j, d j) ≤ |M.det| →
+            ∀ (S : Finset ℕ),
+              (∀ p ∈ S, Nat.Prime p) →
+                ∀ {lam : ℝ},
+                  0 < lam →
+                    ∑ p ∈ S, ATGBreakthroughs.Path13.matrixLocalLoss d p lam ≤
+                      lam * Real.log (ATGBreakthroughs.Path13.frobeniusNorm M)
+@ATGBreakthroughs.Path13.atg_local_loss_monotone_and_concave : ∀ {q : ℕ},
+  1 ≤ q →
+    ∀ (d : Fin q → ℕ) {p : ℕ},
+      Nat.Prime p →
+        ATGBreakthroughs.Path13.matrixLocalLoss d p 0 = 0 ∧
+          (∀ (lam : ℝ), 0 ≤ lam → 0 ≤ ATGBreakthroughs.Path13.matrixLocalLoss d p lam) ∧
+            (∀ (lam₁ lam₂ : ℝ),
+                0 ≤ lam₁ →
+                  lam₁ ≤ lam₂ →
+                    ATGBreakthroughs.Path13.matrixLocalLoss d p lam₁ ≤
+                      ATGBreakthroughs.Path13.matrixLocalLoss d p lam₂) ∧
+              (∀ (lam₁ lam₂ t : ℝ),
+                  0 ≤ t →
+                    t ≤ 1 →
+                      t * ATGBreakthroughs.Path13.matrixLocalLoss d p lam₁ +
+                          (1 - t) * ATGBreakthroughs.Path13.matrixLocalLoss d p lam₂ ≤
+                        ATGBreakthroughs.Path13.matrixLocalLoss d p (t * lam₁ + (1 - t) * lam₂)) ∧
+                ∀ (lam₁ lam₂ : ℝ),
+                  0 < lam₁ →
+                    lam₁ ≤ lam₂ →
+                      ATGBreakthroughs.Path13.matrixLocalLoss d p lam₂ / lam₂ ≤
+                        ATGBreakthroughs.Path13.matrixLocalLoss d p lam₁ / lam₁
+ATGBreakthroughs.Path13.erh_vandermonde_prime_pow_dvd : ∀ (M : ℕ) (y : Fin (M + 1) → ℤ) {p : ℕ},
+  Nat.Prime p → ↑p ^ ∑ j ∈ Finset.Icc 1 M, j / p ∣ ATGBreakthroughs.Path13.vandermondeProd M y
+ATGBreakthroughs.Path13.erh_vandermonde_all_primes_log_bound : ∀ (M H : ℕ),
+  1 ≤ H →
+    ∀ (y : Fin (M + 1) → ℤ),
+      Function.Injective y →
+        (∀ (i : Fin (M + 1)), 0 ≤ y i) →
+          (∀ (i : Fin (M + 1)), y i ≤ ↑H) →
+            ∑ p ∈ Finset.Icc 1 M with Nat.Prime p, ↑(∑ j ∈ Finset.Icc 1 M, j / p) * Real.log ↑p ≤
+                Real.log |↑(ATGBreakthroughs.Path13.vandermondeProd M y)| ∧
+              Real.log |↑(ATGBreakthroughs.Path13.vandermondeProd M y)| ≤ ↑((M + 1).choose 2) * Real.log ↑H
+ATGBreakthroughs.Path13.spectralTwoLayerGain_properties : (∀ (T c : ℝ),
+    1 < T → 0 ≤ c → ATGBreakthroughs.Path13.spectralTwoLayerGain T c 0 = 0) ∧
+  (∀ (T c d : ℝ),
+      1 < T → 0 ≤ d → d ≤ c → (ATGBreakthroughs.Path13.spectralTwoLayerGain T c d = d ↔ (T + 1) * d ≤ 2 * c)) ∧
+    (∀ (p : ℕ),
+        Nat.Prime p →
+          ATGBreakthroughs.Path13.spectralTwoLayerGain 2 (2 * Real.log ↑p) (Real.log ↑p) = Real.log ↑p ∧
+            ATGBreakthroughs.Path13.spectralTwoLayerGain 3 (2 * Real.log ↑p) (Real.log ↑p) = Real.log ↑p ∧
+              ATGBreakthroughs.Path13.spectralTwoLayerGain 2 (3 * Real.log ↑p) (2 * Real.log ↑p) = 2 * Real.log ↑p) ∧
+      ∀ (p m : ℕ),
+        Nat.Prime p →
+          2 ≤ m →
+            0 < ATGBreakthroughs.Path13.spectralTwoLayerGain 2 (↑m * Real.log ↑p) (↑(m - 1) * Real.log ↑p) ∧
+              ATGBreakthroughs.Path13.spectralTwoLayerGain 2 (↑m * Real.log ↑p) (↑(m - 1) * Real.log ↑p) ≤
+                ↑(m - 1) * Real.log ↑p
+ATGBreakthroughs.Path13.erdos677_blockDefect_factorization_exact : ∀ (n : ℕ) {k p : ℕ},
+  1 ≤ k →
+    Nat.Prime p →
+      (ATGBreakthroughs.Path11.blockDefect n k).factorization p =
+        ∑ r ∈ Finset.Icc 1 (Nat.log p k), ((n + k) / p ^ r - n / p ^ r - 1)
+ATGBreakthroughs.Path13.erdos677_blockDefect_exact_sandwich_and_periodicity : ∀ (n : ℕ) {k : ℕ},
+  1 ≤ k →
+    ATGBreakthroughs.Path11.blockDefect 0 k ∣ ATGBreakthroughs.Path11.blockDefect n k ∧
+      k ∣ ATGBreakthroughs.Path11.blockLcm 0 k ∧
+        ATGBreakthroughs.Path12.blockCofactor 0 k = ATGBreakthroughs.Path11.blockLcm 0 k / k ∧
+          ATGBreakthroughs.Path12.blockCofactor n k ∣ ATGBreakthroughs.Path11.blockLcm 0 k / k ∧
+            ATGBreakthroughs.Path11.blockDefect (n + ATGBreakthroughs.Path11.blockLcm 0 k) k =
+              ATGBreakthroughs.Path11.blockDefect n k
+@ATGBreakthroughs.Path13.erdos677_master_quotient_divisibility : ∀ {n m k : ℕ},
+  1 ≤ k →
+    n < m →
+      ATGBreakthroughs.Path11.blockLcm n k = ATGBreakthroughs.Path11.blockLcm m k →
+        ∃ A B,
+          1 ≤ A ∧
+            A < B ∧
+              A.Coprime B ∧
+                A * B ∣ ATGBreakthroughs.Path11.blockLcm 0 k / k ∧
+                  A * ATGBreakthroughs.Path11.blockProd m k = B * ATGBreakthroughs.Path11.blockProd n k ∧
+                    (m + 1) ^ k < ATGBreakthroughs.Path11.blockLcm 0 k / k * (n + k) ^ k
+@ATGBreakthroughs.Path13.erdos677_k6_four_curves_classification : ∀ {n m : ℕ},
+  n < m →
+    ATGBreakthroughs.Path11.blockLcm n 6 = ATGBreakthroughs.Path11.blockLcm m 6 →
+      ATGBreakthroughs.Path11.blockProd m 6 = 2 * ATGBreakthroughs.Path11.blockProd n 6 ∨
+        ATGBreakthroughs.Path11.blockProd m 6 = 5 * ATGBreakthroughs.Path11.blockProd n 6 ∨
+          ATGBreakthroughs.Path11.blockProd m 6 = 10 * ATGBreakthroughs.Path11.blockProd n 6 ∨
+            2 * ATGBreakthroughs.Path11.blockProd m 6 = 5 * ATGBreakthroughs.Path11.blockProd n 6
+@ATGBreakthroughs.Path13.erdos677_difference_block_divisibility : ∀ {n m k l : ℕ},
   1 ≤ k →
     1 ≤ l →
-      ATGBreakthroughs.Path11.blockLcm n k = ATGBreakthroughs.Path11.blockLcm m l →
-        k * ATGBreakthroughs.Path12.blockCofactor n k * (n + k).choose k =
-            l * ATGBreakthroughs.Path12.blockCofactor m l * (m + l).choose l ∧
-          ATGBreakthroughs.Path12.blockCofactor n k ≤ 4 ^ (k - 1) ∧
-            ATGBreakthroughs.Path12.blockCofactor m l ≤ 4 ^ (l - 1)
-@ATGBreakthroughs.Unconditional.erdos677_k3_exact_elliptic_reduction : ∀ {n m : ℕ},
+      n + k ≤ m →
+        ATGBreakthroughs.Path11.blockLcm n k = ATGBreakthroughs.Path11.blockLcm m l →
+          ATGBreakthroughs.Path11.blockLcm n k ∣ ATGBreakthroughs.Path11.blockLcm (m - n - k) (k + l - 1)
+@ATGBreakthroughs.Path13.erdos677_uniform_gap_lower_bound : ∀ {n m k : ℕ},
+  1 ≤ k →
+    n + k ≤ m →
+      ATGBreakthroughs.Path11.blockLcm n k = ATGBreakthroughs.Path11.blockLcm m k →
+        (n + 1) ^ k ≤ (k - 1).factorial * (m - n + k - 1) ^ (2 * k - 1)
+@ATGBreakthroughs.Path13.erdos677_no_prime_power_gt_upper : ∀ {n m k l p a : ℕ},
+  1 ≤ k →
+    Nat.Prime p →
+      n + k < p ^ a →
+        m < p ^ a → p ^ a ≤ m + l → ATGBreakthroughs.Path11.blockLcm n k = ATGBreakthroughs.Path11.blockLcm m l → False
+@ATGBreakthroughs.Path13.erdos677_bertrand_length_bound : ∀ {n m k : ℕ},
+  1 ≤ k → n + k ≤ m → ATGBreakthroughs.Path11.blockLcm n k = ATGBreakthroughs.Path11.blockLcm m k → k < m
+@ATGBreakthroughs.Path13.erdos677_k3_weierstrass_embedding : ∀ {n m : ℕ},
   n < m →
     ATGBreakthroughs.Path11.blockLcm n 3 = ATGBreakthroughs.Path11.blockLcm m 3 →
-      ATGBreakthroughs.Path11.blockDefect n 3 = 1 ∧
-        ATGBreakthroughs.Path11.blockDefect m 3 = 2 ∧
-          2 ∣ n ∧
-            ¬2 ∣ m ∧ (m + 1) * (m + 2) * (m + 3) = 2 * ((n + 1) * (n + 2) * (n + 3)) ∧ (n + 3 ≤ m → 10 ≤ n ∧ 13 ≤ m)
-@ATGBreakthroughs.Unconditional.erdos677_k4_exact_pell_conic_reduction : ∀ {n m : ℕ},
+      have t := ↑m + 2 - 2 * (↑n + 2);
+      have W := 6 * (↑n + 2) / t + 4;
+      have V := 6 / t;
+      t ≠ 0 ∧ V ^ 2 = W ^ 3 - 12 * W + 20
+@ATGBreakthroughs.Path13.erdos677_k4_three_elliptic_quotients : ∀ {n m : ℕ},
   n < m →
     ATGBreakthroughs.Path11.blockLcm n 4 = ATGBreakthroughs.Path11.blockLcm m 4 →
-      ATGBreakthroughs.Path11.blockDefect n 4 = 2 ∧
-        ATGBreakthroughs.Path11.blockDefect m 4 = 6 ∧
-          have u := n ^ 2 + 5 * n + 5;
-          have v := m ^ 2 + 5 * m + 5;
-          ¬2 ∣ u ∧
-            ¬2 ∣ v ∧
-              4 * u + 5 = (2 * n + 5) ^ 2 ∧
-                4 * v + 5 = (2 * m + 5) ^ 2 ∧ ↑v ^ 2 - 3 * ↑u ^ 2 = -2 ∧ (n + 4 ≤ m → 11 ≤ n ∧ 15 ≤ m)
+      have u := ↑n ^ 2 + 5 * ↑n + 5;
+      have v := ↑m ^ 2 + 5 * ↑m + 5;
+      have t := (v - 1) / (u - 1);
+      have a := 2 * ↑n + 5;
+      have b := 2 * ↑m + 5;
+      v ^ 2 - 3 * u ^ 2 = -2 ∧
+        t ^ 2 - 3 ≠ 0 ∧
+          (a * (t ^ 2 - 3)) ^ 2 = (t ^ 2 - 3) * (9 * t ^ 2 - 8 * t - 3) ∧
+            (b * (t ^ 2 - 3)) ^ 2 = (t ^ 2 - 3) * (t ^ 2 + 24 * t - 27) ∧
+              (a * b * (t ^ 2 - 3)) ^ 2 = (9 * t ^ 2 - 8 * t - 3) * (t ^ 2 + 24 * t - 27)
+@ATGBreakthroughs.Path13.poly_critical_value_obstruction : ∀ {f g A B : Polynomial ℂ},
+  2 ≤ f.natDegree →
+    2 ≤ g.natDegree →
+      1 ≤ A.natDegree →
+        1 ≤ B.natDegree →
+          f.comp A = g.comp B →
+            ∀ (S : Finset ℂ),
+              (∀ c ∈ S, Polynomial.eval c (Polynomial.derivative f) = 0) →
+                (∀ c ∈ S, IsCoprime (g - Polynomial.C (Polynomial.eval c f)) (Polynomial.derivative g)) →
+                  ∏ c ∈ S, (A - Polynomial.C c) ∣ Polynomial.derivative B ∧ S.card * g.natDegree < f.natDegree
+@ATGBreakthroughs.Path13.poly_erdos677_no_nonconstant : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {lam : ℂ},
+      lam ≠ 0 →
+        ‖lam‖ ≠ 1 →
+          ∀ {A B : Polynomial ℂ},
+            1 ≤ A.natDegree →
+              1 ≤ B.natDegree →
+                (ATGBreakthroughs.Path13.blockPolyC k).comp B =
+                    Polynomial.C lam * (ATGBreakthroughs.Path13.blockPolyC k).comp A →
+                  False
+ATGBreakthroughs.Path13.poly_erdos677_cross_length_4_2_family : ∀ (A : Polynomial ℂ),
+  have B := Polynomial.C (1 / 2) * (A ^ 2 + Polynomial.C 5 * A + Polynomial.C 2);
+  Polynomial.C 4 * (ATGBreakthroughs.Path13.blockPolyC 2).comp B = (ATGBreakthroughs.Path13.blockPolyC 4).comp A
+ATGBreakthroughs.Path13.OpenAIATGTransfers.erdos677_family385_rough_simple_core_bound : ATGBreakthroughs.Path13.OpenAIATGTransfers.OpenAI_Family385_EMW_SimplePrimeGap →
+  ∀ (n : ℕ) {k : ℕ},
+    3 ≤ k →
+      ∏ t ∈ Finset.range (k / 3), ↑(n + 3 * t + 2) ^ (5 / 3 - √(5 / 2)) <
+        (1173 * ↑(ATGBreakthroughs.Path13.OpenAIATGTransfers.primorial k) ^ 3) ^ (k / 3) *
+          ↑(ATGBreakthroughs.Path13.OpenAIATGTransfers.roughSimplePrimePart k (ATGBreakthroughs.Path11.blockLcm n k))
+ATGBreakthroughs.Path13.OpenAIATGTransfers.erdos677_family385_no_powerful_rough_block : ATGBreakthroughs.Path13.OpenAIATGTransfers.OpenAI_Family385_EMW_SimplePrimeGap →
+  ∀ (n : ℕ) {k : ℕ},
+    3 ≤ k →
+      (∀ (p : ℕ),
+          Nat.Prime p →
+            k < p →
+              p ∣ ATGBreakthroughs.Path11.blockLcm n k → 2 ≤ (ATGBreakthroughs.Path11.blockLcm n k).factorization p) →
+        ↑(n + 2) ^ (5 / 3 - √(5 / 2)) < 1173 * ↑(ATGBreakthroughs.Path13.OpenAIATGTransfers.primorial k) ^ 3
+ATGBreakthroughs.Path13.OpenAIATGTransfers.erdos677_family385_difference_block_simple_core : ATGBreakthroughs.Path13.OpenAIATGTransfers.OpenAI_Family385_EMW_SimplePrimeGap →
+  ∀ {n m k : ℕ},
+    3 ≤ k →
+      n + k ≤ m →
+        ATGBreakthroughs.Path11.blockLcm n k = ATGBreakthroughs.Path11.blockLcm m k →
+          ATGBreakthroughs.Path13.OpenAIATGTransfers.roughSimplePrimePart k (ATGBreakthroughs.Path11.blockLcm n k) ∣
+              ATGBreakthroughs.Path11.blockLcm (m - n - k) (2 * k - 1) ∧
+            ∏ t ∈ Finset.range (k / 3), ↑(n + 3 * t + 2) ^ (5 / 3 - √(5 / 2)) <
+              (1173 * ↑(ATGBreakthroughs.Path13.OpenAIATGTransfers.primorial k) ^ 3) ^ (k / 3) *
+                ↑(ATGBreakthroughs.Path11.blockLcm (m - n - k) (2 * k - 1))
+@ATGBreakthroughs.Path13.OpenAIATGTransfers.erdos677_family384_erh_sqrt_length_barrier : ∀ {C : ℝ},
+  ATGBreakthroughs.Path13.OpenAIATGTransfers.OpenAI_Family384_ERH_ShortIntervalPrime C →
+    ∀ {n m k : ℕ},
+      1 ≤ k →
+        n + k ≤ m →
+          4 ≤ m →
+            ATGBreakthroughs.Path11.blockLcm n k = ATGBreakthroughs.Path11.blockLcm m k → ↑k < C * √↑m * Real.log ↑m

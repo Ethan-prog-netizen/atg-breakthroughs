@@ -16,6 +16,7 @@ import ATGBreakthroughs.Path10_UnconditionalATG
 import ATGBreakthroughs.Path11_Erdos677ATG
 import ATGBreakthroughs.Path12_Erdos677Deep
 import ATGBreakthroughs.Path13_ATGDeepTransferErdos677
+import ATGBreakthroughs.Path14_UnconditionalATGErdos677
 
 /-!
 # All Unconditional Progress — Unified Zero-Hypothesis Hub & New Unconditional ATG Breakthroughs
@@ -71,15 +72,17 @@ zero `sorry`s, zero custom axioms** (`#print axioms` strictly within
   14. `erdos677_k4_exact_pell_conic_reduction` — Complete `k = 4` reduction: `D(n, 4) = 2`,
       `D(m, 4) = 6`, exact Pell-conic system `v² - 3 u² = -2` with odd `u = n² + 5n + 5`,
       `v = m² + 5m + 5`, `4u + 5 = (2n + 5)²`, `4v + 5 = (2m + 5)²`, and **`11 ≤ n, 15 ≤ m`**
-      for disjoint blocks.
+      for disjoint blocks (fully resolved unconditionally in `Path14.erdos677_k4_unconditional`!).
 
-- **PART IV (Unified Re-Export Registry of ALL 143 Existing 100%-Unconditional Theorems across
-  Paths 1–13):** Re-exports every standalone unconditional theorem from Paths 1–7 (48), all 21
+- **PART IV (Unified Re-Export Registry of ALL 160 Existing 100%-Unconditional Theorems across
+  Paths 1–14):** Re-exports every standalone unconditional theorem from Paths 1–7 (48), all 21
   theorems from Path 10, all 29 unconditional theorems from Path 11, all 22 unconditional theorems
-  from Path 12, AND all **23** new pure-Mathlib unconditional Core ATG & Erdős #677 theorems from
-  Path 13 (Parts I & II; Part III's Family 385/384 transfers stay strictly separated outside this
-  namespace) — **157 unconditional theorems unified in a single namespace
-  `ATGBreakthroughs.Unconditional`**!
+  from Path 12, all 23 pure-Mathlib unconditional Core ATG & Erdős #677 theorems from Path 13
+  (Parts I & II; Part III's Family 385/384 transfers stay strictly separated outside this
+  namespace), AND all **17** pure-Mathlib unconditional ATG-on-Erdős #677 theorems from Path 14
+  (complete unconditional resolution of Erdős #677 for `k = 4`, direct Core ATG engine applications,
+  `d`-th root Runge effective finiteness, and function-field ATG Polynomial Erdős–Woods) —
+  **174 unconditional theorems unified in a single namespace `ATGBreakthroughs.Unconditional`**!
 -/
 
 namespace ATGBreakthroughs.Unconditional
@@ -1412,6 +1415,27 @@ export ATGBreakthroughs.Path13 (
   poly_critical_value_obstruction
   poly_erdos677_no_nonconstant
   poly_erdos677_cross_length_4_2_family
+)
+
+/-! ### IV.E — All 17 Unconditional ATG-on-Erdős #677 Theorems (`Path14` Pillars I–IV) -/
+export ATGBreakthroughs.Path14 (
+  erdos677_k4_pell_descent_exact
+  erdos677_k4_atg_placed_tensor_width
+  erdos677_k4_complete_classification
+  erdos677_k4_unconditional
+  erdos677_rough_smooth_exact_invariance
+  erdos677_atg_placed_tensor_smooth_rough_comparison
+  erdos677_atg_vandermonde_two_block_log_bound
+  erdos677_atg_adelic_matrix_block_comparison
+  monic_poly_exact_dth_root_decomp
+  blockPolyQ_dth_root_remainder_ne_zero
+  runge_dth_power_ratio_effective_finite
+  erdos677_k9_ratio_1_8_no_solutions
+  runge_cross_length_even_l2_effective_finite
+  poly_erdos_woods_degree_sandwich
+  poly_erdos_woods_equal_deg_forces_equal_len
+  poly_erdos_woods_linear_complete_classification
+  poly_erdos_woods_2_3_sharp_witness
 )
 
 end ATGBreakthroughs.Unconditional

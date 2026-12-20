@@ -301,4 +301,32 @@ structure ATGERH_Dirichlet : Type where
     |(piAP X q a : ℝ) - discreteLi X / (Nat.totient q : ℝ)| ≤
       C * Real.sqrt (X : ℝ) * Real.log ((q : ℝ) * (X : ℝ) + 2)
 
+/-- **ATG Effective Truncated Vojta on `(ℙ², L₀ + L₁ + L₂ + L₃)`**:
+Effective truncated Vojta inequality over any number field `K` for the 4-line
+configuration `L₀ = {X₀ = 0}`, `L₁ = {X₁ = 0}`, `L₂ = {X₂ = 0}`,
+`L₃ = {X₀ + X₁ + X₂ = 0}` in `ℙ²_K`. For any finite set `S` of finite places of `K`
+and any `ε > 0`, there exist an effective constant `C` and a finite set `exceptional`
+of nonzero homogeneous polynomials in `K[X₀, X₁, X₂]` such that every `S`-unit triple
+`x : Fin 3 → K` with nonzero integer coordinate sum `u = x 0 + x 1 + x 2 ∈ ℤ \ {0}`
+avoiding every exceptional curve satisfies
+`(1 - ε) · (Height.logHeight x / [K : ℚ]) ≤ log(intRadical u) + C`. -/
+structure ATGTheoremVojtaP2 : Type 1 where
+  exceptional : ∀ (K : Type) [Field K] [NumberField K],
+    Finset (NumberField.FinitePlace K) → ℝ → Finset (MvPolynomial (Fin 3) K)
+  exceptional_spec : ∀ (K : Type) [Field K] [NumberField K]
+    (S : Finset (NumberField.FinitePlace K)) (ε : ℝ), 0 < ε →
+    ∀ F ∈ exceptional K S ε, F ≠ 0 ∧ ∃ d : ℕ, MvPolynomial.IsHomogeneous F d
+  C : ∀ (K : Type) [Field K] [NumberField K],
+    Finset (NumberField.FinitePlace K) → ℝ → ℝ
+  bound : ∀ (K : Type) [Field K] [NumberField K]
+    (S : Finset (NumberField.FinitePlace K)) (ε : ℝ), 0 < ε →
+    ∀ (x : Fin 3 → K) (u : ℤ),
+      (∀ i : Fin 3, x i ≠ 0) →
+      (∀ v : NumberField.FinitePlace K, v ∉ S → ∀ i : Fin 3, v (x i) = 1) →
+      u ≠ 0 →
+      x 0 + x 1 + x 2 = (u : K) →
+      (∀ F ∈ exceptional K S ε, MvPolynomial.eval x F ≠ 0) →
+      (1 - ε) * (Height.logHeight x / (Module.finrank ℚ K : ℝ)) ≤
+        Real.log (intRadical u : ℝ) + C K S ε
+
 end ATGBreakthroughs

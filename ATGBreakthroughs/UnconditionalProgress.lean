@@ -20,6 +20,7 @@ import ATGBreakthroughs.Path14_UnconditionalATGErdos677
 import ATGBreakthroughs.Path15_UnconditionalATGFrontiers
 import ATGBreakthroughs.Path16_Zone3D2ATGClosure
 import ATGBreakthroughs.Path17_SharpUniversalRatioGapWall
+import ATGBreakthroughs.Path18_Zone4NonRungeRatios
 
 /-!
 # All Unconditional Progress — Unified Zero-Hypothesis Hub & New Unconditional ATG Breakthroughs
@@ -77,8 +78,8 @@ zero `sorry`s, zero custom axioms** (`#print axioms` strictly within
       `v = m² + 5m + 5`, `4u + 5 = (2n + 5)²`, `4v + 5 = (2m + 5)²`, and **`11 ≤ n, 15 ≤ m`**
       for disjoint blocks (fully resolved unconditionally in `Path14.erdos677_k4_unconditional`!).
 
-- **PART IV (Unified Re-Export Registry of ALL 203 Existing 100%-Unconditional Theorems across
-  Paths 1–17):** Re-exports every standalone unconditional theorem from Paths 1–7 (48), all 21
+- **PART IV (Unified Re-Export Registry of ALL 215 Existing 100%-Unconditional Theorems across
+  Paths 1–18):** Re-exports every standalone unconditional theorem from Paths 1–7 (48), all 21
   theorems from Path 10, all 29 unconditional theorems from Path 11, all 22 unconditional theorems
   from Path 12, all 23 pure-Mathlib unconditional Core ATG & Erdős #677 theorems from Path 13
   (Parts I & II; Part III's Family 385/384 transfers stay strictly separated outside this
@@ -91,16 +92,18 @@ zero `sorry`s, zero custom axioms** (`#print axioms` strictly within
   Erdős #677 factor-3 exclusion, and exact `k = 8` square-root-in-`p` Runge resolutions &
   Erdős–Selfridge for `k = 4, 6, 8`), all 14 pure-Mathlib unconditional theorems from Path 16
   (complete ATG closure of the Zone 3 `d = 2` semiprime / conic gap `β ∈ [6.1, 10.80]` down to
-  `β ≤ 16/3 = 5.333… < 6.1`), AND all **12** pure-Mathlib unconditional theorems from Path 17
-  (**breaking Wall #2 — Sharp Universal Ratio & Sub-`e^(2k)` Gap-Exponent Wall + ATG
-  Block-Intersection Matrix Transfer**: Robbins–Stirling & floor-cancellation, general period-`D`
-  Chebyshev–Sylvester engine, `L_k < (23/8)^k` global / `< (2867/1000)^k` asymptotic / `L_k/k < (11/4)^k`
-  for `k ≤ 7680` & `L_k > (5/2)^k, (51/20)^k, (64/25)^k`, sharp ratio exclusion `8(m+1) < 23(n+k)`
-  global & `4(m+1) < 11(n+k)` for `k ≤ 7680`, exact cofactor-2 symmetric difference-block inequality
+  `β ≤ 16/3 = 5.333… < 6.1`), all 12 pure-Mathlib unconditional theorems from Path 17
+  (breaking Wall #2 — sharp two-sided LCM bounds `2.5^k..2.56^k < L_k < 2.875^k / 2.867^k`,
+  sharp universal ratio exclusion `8(m+1) < 23(n+k)` global & `4(m+1) < 11(n+k)` for `k ≤ 7680`,
   crushing the gap-exponent wall BELOW `e^(2k)` down to `(k(n+1))^k < (6/23)(281/50)^k d^(2k-1)`
   for ALL `k ≥ 1`, exact `k = 7..12` gap floors `48..241920`, and ATG block-intersection matrix
-  rough factorization + adelic tensor-power amplification) — **217 unconditional theorems unified
-  in a single namespace `ATGBreakthroughs.Unconditional`**!
+  transfer), AND all **12** pure-Mathlib unconditional theorems from Path 18 (**breaking Wall #3 —
+  Zone 4 `k = 6, 7, 8, 9, 10, 12` Defect-Period Exclusions, Complete `k = 10` Runge Ratio Closure,
+  `k = 12` Square-Root-in-`p` Runge + Erdős–Selfridge `k = 10, 12`, Exact `k = 6, 7, 8` Catalogs /
+  Overlaps / All-`n` Gaps (`d ≥ 518, 1031, 520`), Complete `k = 7` Height Floor `n ≥ 20760` &
+  `¬ 60 ∣ d`, and `k = 6` Cubic Elliptic + `k = 7` ATG `7 × 7` Block-Intersection Matrix
+  Transfer**) — **229 unconditional theorems unified in a single namespace
+  `ATGBreakthroughs.Unconditional`**!
 -/
 
 namespace ATGBreakthroughs.Unconditional
@@ -1509,6 +1512,22 @@ export ATGBreakthroughs.Path17 (
   erdos677_k7_to_k12_exact_sharp_gap_floors
   erdos677_blockIntersection_diagonal_rough_dvd
   erdos677_blockIntersection_atg_adelic_transfer
+)
+
+/-! ### IV.I — All 12 Unconditional Wall #3 Zone 4 (`k = 6, 7, 8, 9, 10, 12`) Defect-Period, Complete `k = 10` Runge, `k = 7` Height/Gap Clearance & ATG Transfer Theorems (`Path18` Pillars I–IV) -/
+export ATGBreakthroughs.Path18 (
+  erdos677_exact_defect_period_and_prime_lock
+  erdos677_upper_block_prime_power_ceiling_and_smooth_floor
+  erdos677_monotone_gap_ratio_criterion_and_squeezing
+  erdos677_k10_exact_square_completion_and_not_square
+  erdos677_k10_square_ratio_explicit_bound
+  erdos677_k10_all_four_realized_runge_ratios_complete
+  erdos677_k12_exact_square_completion_runge_and_not_square
+  erdos677_k6_k7_k8_exact_defect_and_ratio_catalog
+  erdos677_k6_k7_k8_overlapping_complete_classification
+  erdos677_k6_k7_k8_unconditional_gap_clearance
+  erdos677_k7_height_floor_and_ratio_by_ratio_clearance
+  erdos677_k6_cubic_elliptic_and_k7_atg_zone4_transfer
 )
 
 end ATGBreakthroughs.Unconditional

@@ -18,6 +18,7 @@ import ATGBreakthroughs.Path12_Erdos677Deep
 import ATGBreakthroughs.Path13_ATGDeepTransferErdos677
 import ATGBreakthroughs.Path14_UnconditionalATGErdos677
 import ATGBreakthroughs.Path15_UnconditionalATGFrontiers
+import ATGBreakthroughs.Path16_Zone3D2ATGClosure
 
 /-!
 # All Unconditional Progress — Unified Zero-Hypothesis Hub & New Unconditional ATG Breakthroughs
@@ -75,19 +76,24 @@ zero `sorry`s, zero custom axioms** (`#print axioms` strictly within
       `v = m² + 5m + 5`, `4u + 5 = (2n + 5)²`, `4v + 5 = (2m + 5)²`, and **`11 ≤ n, 15 ≤ m`**
       for disjoint blocks (fully resolved unconditionally in `Path14.erdos677_k4_unconditional`!).
 
-- **PART IV (Unified Re-Export Registry of ALL 177 Existing 100%-Unconditional Theorems across
-  Paths 1–15):** Re-exports every standalone unconditional theorem from Paths 1–7 (48), all 21
+- **PART IV (Unified Re-Export Registry of ALL 191 Existing 100%-Unconditional Theorems across
+  Paths 1–16):** Re-exports every standalone unconditional theorem from Paths 1–7 (48), all 21
   theorems from Path 10, all 29 unconditional theorems from Path 11, all 22 unconditional theorems
   from Path 12, all 23 pure-Mathlib unconditional Core ATG & Erdős #677 theorems from Path 13
   (Parts I & II; Part III's Family 385/384 transfers stay strictly separated outside this
   namespace), all 17 pure-Mathlib unconditional ATG-on-Erdős #677 theorems from Path 14
   (complete unconditional resolution of Erdős #677 for `k = 4`, direct Core ATG engine applications,
-  `d`-th root Runge effective finiteness, and function-field ATG Polynomial Erdős–Woods), AND all
-  **17** pure-Mathlib unconditional frontiers theorems from Path 15 (higher-dimensional Cartan/Vojta
+  `d`-th root Runge effective finiteness, and function-field ATG Polynomial Erdős–Woods), all
+  17 pure-Mathlib unconditional frontiers theorems from Path 15 (higher-dimensional Cartan/Vojta
   & Brownawell–Masser function-field ATG on `ℙ^{r-1}`, general convex `N`-gon Cauchy–Crofton &
   Kronecker tensor-power adelic amplification, sharp Nair–Hanson `2^k ≤ L_k < 3^k` & universal
   Erdős #677 factor-3 exclusion, and exact `k = 8` square-root-in-`p` Runge resolutions &
-  Erdős–Selfridge for `k = 4, 6, 8`) — **191 unconditional theorems unified in a single namespace
+  Erdős–Selfridge for `k = 4, 6, 8`), AND all **14** pure-Mathlib unconditional theorems from
+  Path 16 (**complete ATG closure of the Zone 3 `d = 2` semiprime / conic gap `β ∈ [6.1, 10.80]`
+  down to `β ≤ 16/3 = 5.333… < 6.1`** via 4-row placed-tensor elimination, Dirichlet equi-splitting
+  rigidity, pure-algebraic Jarník strict-convexity conic counting, one-step cofactor contraction,
+  degenerate ray exclusion & cubic balancing, Erdős–Selfridge smooth-defect removal, and 4-row ATG
+  bundle amplification) — **205 unconditional theorems unified in a single namespace
   `ATGBreakthroughs.Unconditional`**!
 -/
 
@@ -1463,6 +1469,24 @@ export ATGBreakthroughs.Path15 (
   erdos677_k8_exact_diff_of_squares_and_not_square
   erdos677_k8_square_ratio_explicit_bound
   erdos677_k8_four_square_ratios_complete
+)
+
+/-! ### IV.G — All 14 Unconditional Zone 3 `d = 2` ATG Closure Theorems (`Path16` Pillars I–IV) -/
+export ATGBreakthroughs.Path16 (
+  erdos677_rough_bipartite_row_factorization
+  erdos677_dirichlet_equi_splitting_rigidity
+  erdos677_d2_four_row_linear_identity
+  conic_bilinear_strict_convexity_identity
+  jarnik_strict_convex_lattice_bound
+  nondegenerate_conic_box_points_le
+  erdos677_d2_rank4_quartic_bound
+  erdos677_d2_collinear_rank3_cubic_or_conic
+  erdos677_d2_rank3_contraction_and_quadratic
+  erdos677_d2_rank3_degenerate_and_ray_exclusion
+  erdos677_zone3_d2_master_closure
+  erdos677_d2_smooth_complement_bounds
+  erdos677_smooth_part_defect_removal_pigeonhole
+  erdos677_d2_atg_placed_tensor_bundle_amplification
 )
 
 end ATGBreakthroughs.Unconditional

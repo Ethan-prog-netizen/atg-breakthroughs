@@ -22,4 +22,5 @@ import ATGBreakthroughs.Path13_ATGDeepTransferErdos677
 import ATGBreakthroughs.Path14_UnconditionalATGErdos677
 import ATGBreakthroughs.Path15_UnconditionalATGFrontiers
 import ATGBreakthroughs.Path16_Zone3D2ATGClosure
+import ATGBreakthroughs.Path17_SharpUniversalRatioGapWall
 import ATGBreakthroughs.UnconditionalProgress
